@@ -1,15 +1,35 @@
-# App Lista de Presença
+# Attendance List
 
- ![ Alt text](screenshotApp.png)
+**English** · [Português](./README.pt-BR.md)
 
-O App tem a funcionalidade de adicionar Nomes (textos), salvando o estado do componente e na mesma página, é adicionado o nome c/ o horário em que foi criado.
+## About
 
-Projeto em produção: https://applistadepresenca.vercel.app/
+Enter a name to record an arrival. Each card pairs the name with the time it was added. The list lasts for the current page session.
 
-## Tecnologias
+## Screenshots across devices
 
-Foi utilizado na aplicação o ReactJS inicializado com o Vite, por motivos de ter um projeto mais clean e arquivos necessários.
+![Attendance List · Desktop](./docs/screenshots/desktop.jpg)
 
-## API
+| Tablet | Mobile |
+| --- | --- |
+| ![Attendance List · Tablet](./docs/screenshots/tablet.jpg) | ![Attendance List · Mobile](./docs/screenshots/mobile.jpg) |
 
-Aproveitando a API que o próprio github nos fornece, a aplicação consome através do parâmetro Name e avatar, o Nome e a Foto do repositório github.
+## Technologies and structure
+
+| Location | Responsibility |
+| --- | --- |
+| [`src/pages/Home/index.jsx`](./src/pages/Home/index.jsx) | React state holds the attendance list. A separate request loads the header profile from GitHub. |
+| [`src/Components/Card`](./src/Components/Card) | Renders the name and timestamp for one entry. |
+
+[Original project notes and acknowledgments](https://github.com/paulfms/Applistadepresenca/blob/ad58394451971961c1e6ccbd8dbee3f89a35ce73/README.md)
+
+## How to test locally
+
+Use Node.js 22 and npm. Open the local address printed by Vite.
+
+```sh
+npm ci
+npm run dev
+```
+
+Add two different names and compare the timestamps. Reload to start a new list.
